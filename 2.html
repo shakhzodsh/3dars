@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+    <meta charset="utf-8" />
+    <title>2-example</title>
+</head>
+
+<body>
+    <h2>Ichimliklar ro'yhati:</h2>
+    <ol>
+        <li>Qahva</li>
+        <li>Choy</li>
+        <li>Sharbat</li>
+        <li>Sut</li>
+        <li>Suv</li>
+    </ol>
+
+    <div class="row">
+        <label class="label" for="drink">Ichimlik raqamini kiriting:</label>
+        <input id="drink" type="number" min="1" max="5" placeholder="1..5" />
+        <button id="choose" class="btn">Tanlamoq</button>
+    </div>
+
+    <p><span class="label">Sizning tanlovingiz:</span><span id="result"></span></p>
+
+    <script>
+        const names = ['Qahva', 'Choy', 'Sharbat', 'Sut', 'Suv'];
+        const input = document.getElementById('drink');
+        const btn = document.getElementById('choose');
+        const out = document.getElementById('result');
+
+        btn.addEventListener('click', () => {
+            const n = parseInt(input.value, 10);
+            if (n >= 1 && n <= 5) {
+                out.textContent = names[n - 1];
+            } else {
+                out.textContent = 'Noto‘g‘ri raqam! (1..5)';
+            }
+        });
+    </script>
+</body>
+
+</html>

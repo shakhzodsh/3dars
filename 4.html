@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JS DOM — 4</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1 id="main-title">Assalomu alaykum!</h1>
+
+  <p class="lead">
+    Quyidagi tugmani bosilsa, <code>h1</code> elementiga <strong>class</strong> atributi beriladi.
+    Uning qiymasi <code>greenclass</code> bo'ladi.
+  </p>
+
+  <div class="row">
+    <button id="btn-add" class="btn">Meni bosing</button>
+    <button id="btn-remove" class="btn">Meni ham bosing</button>
+  </div>
+
+  <div class="card" id="info">
+    <p><strong>Amal:</strong>
+      <span id="status">Hozircha class berilmagan.</span>
+    </p>
+  </div>
+
+  <script>
+    // Elementlarni olish
+    const title = document.getElementById('main-title');
+    const btnAdd = document.getElementById('btn-add');
+    const btnRemove = document.getElementById('btn-remove');
+    const status = document.getElementById('status');
+
+    // Qo'shish: class qo'shadi (agar yo'q bo'lsa)
+    btnAdd.addEventListener('click', () => {
+      if (!title.classList.contains('greenclass')) {
+        title.classList.add('greenclass');
+        status.textContent = 'greenclass qo‘shildi.';
+      } else {
+        status.textContent = 'greenclass allaqachon mavjud.';
+      }
+    });
+
+    // O'chirish: classni olib tashlaydi (agar mavjud bo'lsa)
+    btnRemove.addEventListener('click', () => {
+      if (title.classList.contains('greenclass')) {
+        title.classList.remove('greenclass');
+        status.textContent = 'greenclass olib tashlandi.';
+      } else {
+        status.textContent = 'hech qanday class topilmadi.';
+      }
+    });
+
+    // Qo'shimcha: Enter tugmasi bilan birinchi tugmani chaqirish (qulaylik uchun)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') btnAdd.click();
+    });
+  </script>
+</body>
+</html>

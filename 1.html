@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="uz">
+
+<head>
+    <meta charset="utf-8" />
+    <title>1-example</title>
+</head>
+
+<body>
+    <p id="change-me">Bu matn almashadi.</p>
+    <p>Bu matn qoladi.</p>
+    <button id="btn" class="btn">Meni bosing</button>
+
+    <script>
+        const btn = document.getElementById('btn');
+        const changeMe = document.getElementById('change-me');
+        btn.addEventListener('click', () => {
+            changeMe.textContent = 'Salom';
+        });
+    </script>
+</body>
+
+</html>
